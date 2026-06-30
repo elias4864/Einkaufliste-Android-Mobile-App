@@ -49,6 +49,7 @@ public class FilterActivity extends AppCompatActivity {
             if (cbBioMarkt.isChecked()) ausgewaehlteLaeden.add("Bio-Markt");
             if (chCoop.isChecked()) ausgewaehlteLaeden.add("Coop");
 
+
             float maxPreis = priceSlider.getValue();
             String standortText = etStandortInput.getText().toString().trim();
 

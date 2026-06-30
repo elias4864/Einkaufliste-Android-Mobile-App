@@ -5,8 +5,9 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.ListView;
+
 import android.widget.TextView;
+import android.widget.ListView; // Wichtig: Der Import muss da sein!
 
 import com.example.smartdrinks.MainActivity;
 import com.example.smartdrinks.R;
@@ -16,6 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductListActivity extends Activity {
+
+    private ListView listView;
 
 
 
@@ -30,11 +33,11 @@ public class ProductListActivity extends Activity {
         List<Produkt> produktListe = new ArrayList<>();
 
 // Argumente: Name, Details, Preis, Laden/Markt, Standort (Markt), Ladengeschäft (Regal)
-        produktListe.add(new Produkt("Frische Vollmilch", "2 Packungen · 1,5% Fett", "2,38 €", "Lidl", "MOLKEREI", "GANG 4"));
-        produktListe.add(new Produkt("Bio-Bananen", "1 Staude · Fairtrade", "1,99 €", "Rewe", "OBST & GEMÜSE", "OBSTABTEILUNG"));
-        produktListe.add(new Produkt("Gouda Jung & Mild", "400g · Scheiben", "3,49 €", "Edeka", "FEINKOST", "KÜHLREGAL"));
-        produktListe.add(new Produkt("Vollkornbrot", "500g · Geschnitten", "1,89 €", "Bäcker", "BÄCKERSTAND", "THEKE"));
-        produktListe.add(new Produkt("Milch", "1000g", "1,99 €", "Lidl", "MOLKEREI", "GETRÄNKE / WASSER"));
+        produktListe.add(new Produkt("Frische Vollmilch", "2 Packungen · 1,5% Fett", 5, "Lidl", "MOLKEREI", "GANG 4"));
+        produktListe.add(new Produkt("Bio-Bananen", "1 Staude · Fairtrade", 4, "Rewe", "OBST & GEMÜSE", "OBSTABTEILUNG"));
+        produktListe.add(new Produkt("Gouda Jung & Mild", "400g · Scheiben", 3, "Edeka", "FEINKOST", "KÜHLREGAL"));
+        produktListe.add(new Produkt("Vollkornbrot", "500g · Geschnitten", 2, "Bäcker", "BÄCKERSTAND", "THEKE"));
+        produktListe.add(new Produkt("Milch", "1000g", 1, "Lidl", "MOLKEREI", "GETRÄNKE / WASSER"));
         // Custom Adapter, um die erweiterten Layout-Felder anzusteuern
         ArrayAdapter<Produkt> adapter = new ArrayAdapter<Produkt>(this, R.layout.list_item, R.id.textView1, produktListe) {
             @Override
@@ -48,16 +51,16 @@ public class ProductListActivity extends Activity {
                 TextView tvStore = view.findViewById(R.id.textView4);
                 TextView tvablaufdatum = view.findViewById(R.id.textViewMenge);
 
-                Product aktuellesProdukt = produktListe.get(position);
+                Produkt aktuellesProdukt = produktListe.get(position);
 
-                tvName.setText(aktuellesProdukt.name);
-                tvDetails.setText(aktuellesProdukt.details);
+                tvName.setText(aktuellesProdukt.getName());
+                tvDetails.setText(aktuellesProdukt.getDetails());
 
                 if (tvPrice != null) {
-                    tvPrice.setText(aktuellesProdukt.price);
+                    tvPrice.setText(aktuellesProdukt.getPrice());
                 }
                 if (tvStore != null) {
-                    tvStore.setText(aktuellesProdukt.store);
+                    tvStore.setText(aktuellesProdukt.getStore());
                 }
 
                 return view;

@@ -33,6 +33,8 @@ public class ProductAdapter extends ArrayAdapter<Produkt> {
             tvName.setText(produkt.getName());
             tvDetails.setText(produkt.getDetails());
             tvPreis.setText(String.format(Locale.getDefault(), "%.2f €", produkt.getPrice()));
+            tvPreis.setVisibility(View.VISIBLE);
+
 
             String store = produkt.getStore() != null ? produkt.getStore() : "";
             String location = produkt.getLocation() != null ? produkt.getLocation() : "";
